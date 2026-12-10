@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Business automation workflow illustration</title>
+  <desc id="d1">An abstract connected workflow of glowing nodes and task cards on a deep navy and blue gradient, representing business automation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1B3D"/><stop offset="0.55" stop-color="#14307A"/><stop offset="1" stop-color="#0E2559"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#25B8B0"/><stop offset="1" stop-color="#7DE7E0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#FFFFFF" stroke-opacity="0.05" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="980" cy="120" r="220" fill="#25B8B0" opacity="0.18" filter="url(#blur)"/>
+  <circle cx="180" cy="620" r="200" fill="#3B6BE0" opacity="0.28" filter="url(#blur)"/>
+
+  <g stroke="#25B8B0" stroke-opacity="0.55" stroke-width="2">
+    <path d="M300 360 H470" stroke-dasharray="6 8"/>
+    <path d="M640 330 C720 330 720 240 810 240" stroke-dasharray="6 8"/>
+    <path d="M640 390 C730 390 730 480 820 480" stroke-dasharray="6 8"/>
+  </g>
+
+  <g>
+    <rect x="120" y="230" width="190" height="130" rx="18" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <circle cx="152" cy="266" r="10" fill="url(#teal)"/>
+    <rect x="176" y="258" width="96" height="10" rx="5" fill="#FFFFFF" opacity="0.55"/>
+    <rect x="150" y="292" width="132" height="8" rx="4" fill="#FFFFFF" opacity="0.28"/>
+    <rect x="150" y="312" width="104" height="8" rx="4" fill="#FFFFFF" opacity="0.28"/>
+    <rect x="150" y="332" width="70" height="8" rx="4" fill="#25B8B0" opacity="0.8"/>
+  </g>
+
+  <g>
+    <rect x="300" y="300" width="340" height="150" rx="22" fill="#0A1F49" stroke="#25B8B0" stroke-opacity="0.6"/>
+    <circle cx="352" cy="352" r="24" fill="url(#teal)"/>
+    <path d="M344 352l6 6 12-13" stroke="#06203A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="392" y="330" width="180" height="14" rx="7" fill="#FFFFFF" opacity="0.75"/>
+    <rect x="392" y="356" width="130" height="10" rx="5" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="322" y="398" width="270" height="8" rx="4" fill="#25B8B0" opacity="0.55"/>
+    <rect x="322" y="416" width="200" height="8" rx="4" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+
+  <g>
+    <rect x="820" y="190" width="250" height="110" rx="16" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="844" y="214" width="54" height="54" rx="14" fill="#25B8B0" opacity="0.22"/>
+    <path d="M858 232l10 14 16-22" stroke="#25B8B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="912" y="220" width="120" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/>
+    <rect x="912" y="242" width="86" height="8" rx="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g>
+    <rect x="820" y="430" width="250" height="110" rx="16" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="844" y="454" width="54" height="54" rx="14" fill="#5B8DEF" opacity="0.28"/>
+    <circle cx="871" cy="481" r="13" stroke="#9CC0FF" stroke-width="3.5"/>
+    <path d="M871 468v13l9 5" stroke="#9CC0FF" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="912" y="460" width="110" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/>
+    <rect x="912" y="482" width="94" height="8" rx="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+
+  <g>
+    <rect x="72" y="72" width="238" height="44" rx="22" fill="#25B8B0" opacity="0.16" stroke="#25B8B0" stroke-opacity="0.5"/>
+    <text x="191" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#7DE7E0">AUTOMATION</text>
+  </g>
+  <text x="72" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" opacity="0.9">Wyndcore Technologies</text>
+  <text x="72" y="622" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#A9B8D4">Technology Insights</text>
+  <circle cx="1124" cy="612" r="4" fill="#25B8B0"/>
+</svg>

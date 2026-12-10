@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Artificial intelligence network illustration</title>
+  <desc id="d2">An abstract neural network of glowing teal nodes connected by lines around a luminous core on a dark navy background, representing artificial intelligence.</desc>
+  <defs>
+    <radialGradient id="bg2" cx="0.6" cy="0.35" r="1">
+      <stop stop-color="#173A86"/><stop offset="0.55" stop-color="#0C1F4B"/><stop offset="1" stop-color="#081533"/>
+    </radialGradient>
+    <linearGradient id="teal2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#25B8B0"/><stop offset="1" stop-color="#8FF3EC"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#EAFEFC"/><stop offset="0.4" stop-color="#25B8B0"/><stop offset="1" stop-color="#25B8B0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="55"/></filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#FFFFFF" fill-opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg2)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <circle cx="760" cy="330" r="230" fill="#25B8B0" opacity="0.12" filter="url(#blur2)"/>
+  <circle cx="260" cy="180" r="170" fill="#3B6BE0" opacity="0.22" filter="url(#blur2)"/>
+
+  <g stroke="#25B8B0" stroke-opacity="0.45" stroke-width="1.6">
+    <path d="M760 330L470 220M760 330L1010 205M760 330L980 500M760 330L520 520M760 330L610 120M760 330L930 340M760 330L560 300"/>
+    <path d="M470 220L610 120M610 120L1010 205M470 220L560 300M560 300L520 520M520 520L980 500M980 500L930 340M930 340L1010 205"/>
+  </g>
+  <circle cx="760" cy="330" r="150" fill="url(#core)" opacity="0.65"/>
+  <circle cx="760" cy="330" r="46" fill="url(#teal2)"/>
+  <circle cx="760" cy="330" r="74" stroke="#7DE7E0" stroke-opacity="0.5" stroke-width="1.4"/>
+  <circle cx="760" cy="330" r="104" stroke="#7DE7E0" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <g fill="#8FF3EC">
+    <circle cx="470" cy="220" r="9"/><circle cx="1010" cy="205" r="11"/><circle cx="980" cy="500" r="9"/>
+    <circle cx="520" cy="520" r="7"/><circle cx="610" cy="120" r="7"/><circle cx="930" cy="340" r="6"/><circle cx="560" cy="300" r="6"/>
+  </g>
+  <g fill="#25B8B0" opacity="0.35">
+    <circle cx="470" cy="220" r="22"/><circle cx="1010" cy="205" r="26"/><circle cx="980" cy="500" r="22"/><circle cx="610" cy="120" r="18"/>
+  </g>
+
+  <g>
+    <rect x="72" y="72" width="330" height="44" rx="22" fill="#25B8B0" opacity="0.16" stroke="#25B8B0" stroke-opacity="0.5"/>
+    <text x="237" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#7DE7E0">ARTIFICIAL INTELLIGENCE</text>
+  </g>
+  <text x="72" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" opacity="0.9">Wyndcore Technologies</text>
+  <text x="72" y="622" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#A9B8D4">Technology Insights</text>
+  <circle cx="1124" cy="612" r="4" fill="#25B8B0"/>
+</svg>

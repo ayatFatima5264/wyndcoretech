@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none" role="img" aria-labelledby="t3 d3">
+  <title id="t3">SaaS cloud software platform illustration</title>
+  <desc id="d3">Layered translucent software dashboard panels and a glowing cloud outline on a blue gradient, representing software as a service platforms.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E2559"/><stop offset="0.5" stop-color="#14307A"/><stop offset="1" stop-color="#0B1B3D"/>
+    </linearGradient>
+    <linearGradient id="teal3" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#25B8B0"/><stop offset="1" stop-color="#8FF3EC"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="grid3" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" stroke="#FFFFFF" stroke-opacity="0.05" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg3)"/>
+  <rect width="1200" height="675" fill="url(#grid3)"/>
+  <circle cx="930" cy="180" r="210" fill="#25B8B0" opacity="0.14" filter="url(#blur3)"/>
+  <circle cx="220" cy="560" r="190" fill="#4A79E6" opacity="0.25" filter="url(#blur3)"/>
+
+  <g transform="translate(600 250)">
+    <path d="M-140 40c-46 0-84-36-84-80 0-42 34-77 76-80C-134-176-84-220-22-220c74 0 134 58 138 130 40 8 70 43 70 85 0 47-39 85-86 85H-140z" fill="url(#panel)" stroke="#7DE7E0" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M-24-110h56l40 70h-56l-40-70z" fill="#25B8B0" opacity="0.5"/>
+    <circle cx="34" cy="-40" r="10" fill="#8FF3EC"/>
+  </g>
+
+  <g>
+    <rect x="130" y="380" width="360" height="210" rx="20" fill="#0A1F49" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <rect x="130" y="380" width="360" height="52" rx="20" fill="#FFFFFF" opacity="0.06"/>
+    <circle cx="160" cy="406" r="5" fill="#25B8B0"/><circle cx="178" cy="406" r="5" fill="#FFFFFF" opacity="0.35"/><circle cx="196" cy="406" r="5" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="158" y="460" width="150" height="12" rx="6" fill="#FFFFFF" opacity="0.55"/>
+    <rect x="158" y="486" width="300" height="8" rx="4" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="158" y="506" width="250" height="8" rx="4" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="158" y="540" width="120" height="30" rx="15" fill="url(#teal3)"/>
+    <rect x="300" y="460" width="0" height="0"/>
+    <rect x="158" y="540" width="0" height="0"/>
+  </g>
+
+  <g>
+    <rect x="720" y="380" width="350" height="210" rx="20" fill="#0A1F49" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <rect x="748" y="412" width="120" height="10" rx="5" fill="#FFFFFF" opacity="0.5"/>
+    <rect x="748" y="440" width="294" height="10" rx="5" fill="#25B8B0" opacity="0.7"/>
+    <rect x="748" y="466" width="240" height="10" rx="5" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="748" y="492" width="270" height="10" rx="5" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="748" y="518" width="180" height="10" rx="5" fill="#FFFFFF" opacity="0.2"/>
+    <g transform="translate(748 548)">
+      <rect width="60" height="22" rx="11" fill="#25B8B0" opacity="0.2"/>
+      <circle cx="11" cy="11" r="7" fill="#25B8B0"/>
+    </g>
+  </g>
+  <g transform="translate(560 470)" stroke="#25B8B0" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="5 7">
+    <path d="M0 0H120M430 0H-30"/>
+  </g>
+
+  <g>
+    <rect x="72" y="72" width="270" height="44" rx="22" fill="#25B8B0" opacity="0.16" stroke="#25B8B0" stroke-opacity="0.5"/>
+    <text x="207" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#7DE7E0">SAAS / SOFTWARE</text>
+  </g>
+  <text x="72" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" opacity="0.9">Wyndcore Technologies</text>
+  <text x="72" y="622" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#A9B8D4">Technology Insights</text>
+  <circle cx="1124" cy="612" r="4" fill="#25B8B0"/>
+</svg>
