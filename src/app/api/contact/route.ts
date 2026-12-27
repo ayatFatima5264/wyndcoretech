@@ -1,9 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { SERVICE_OPTIONS } from "@/lib/site";
+import { CONTACT, SERVICE_OPTIONS } from "@/lib/site";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
-const DATA_FILE = path.join(DATA_DIR, "contact-submissions.json");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -67,29 +63,22 @@ function asString(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-async function readSubmissions(): Promise<unknown[]> {
-  try {
-    const raw = await readFile(DATA_FILE, "utf8");
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+function hasResendConfig() {
+  return Boolean(
+    process.env.RESEND_API_KEY?.trim() &&
+      process.env.CONTACT_TO_EMAIL?.trim() &&
+      process.env.CONTACT_FROM_EMAIL?.trim(),
+  );
 }
 
-async function saveSubmission(submission: Record<string, unknown>) {
-  await mkdir(DATA_DIR, { recursive: true });
-  const existing = await readSubmissions();
-  existing.push(submission);
-  await writeFile(DATA_FILE, JSON.stringify(existing, null, 2), "utf8");
-}
-
-async function sendWithResend(payload: ContactPayload): Promise<boolean> {
+async function sendWithResend(payload: ContactPayload): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const to = process.env.CONTACT_TO_EMAIL?.trim();
   const from = process.env.CONTACT_FROM_EMAIL?.trim();
 
-  if (!apiKey || !to || !from) return false;
+  if (!apiKey || !to || !from) {
+    throw new Error("Email delivery is not configured.");
+  }
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -122,8 +111,6 @@ async function sendWithResend(payload: ContactPayload): Promise<boolean> {
   if (!response.ok) {
     throw new Error(`Resend responded with status ${response.status}`);
   }
-
-  return true;
 }
 
 export async function POST(request: Request) {
@@ -216,42 +203,32 @@ export async function POST(request: Request) {
     );
   }
 
-  let delivered = false;
+  if (!hasResendConfig()) {
+    return jsonResponse(
+      {
+        ok: false,
+        message:
+          `Message delivery is not configured yet. Please email ${CONTACT.email} directly.`,
+      },
+      503,
+    );
+  }
+
   try {
-    delivered = await sendWithResend(payload);
+    await sendWithResend(payload);
   } catch (error) {
     console.error(
       "Contact email delivery failed:",
       error instanceof Error ? error.message : "unknown error",
     );
-  }
-
-  if (!delivered) {
-    try {
-      await saveSubmission({
-        id: crypto.randomUUID(),
-        receivedAt: new Date().toISOString(),
-        name: payload.name,
-        email: payload.email,
-        company: payload.company || null,
-        phone: payload.phone || null,
-        service: payload.service,
-        message: payload.message,
-      });
-    } catch (error) {
-      console.error(
-        "Contact submission storage failed:",
-        error instanceof Error ? error.message : "unknown error",
-      );
-      return jsonResponse(
-        {
-          ok: false,
-          message:
-            "We could not submit your message right now. Please try again in a moment.",
-        },
-        500,
-      );
-    }
+    return jsonResponse(
+      {
+        ok: false,
+        message:
+          `We could not deliver your message right now. Please email ${CONTACT.email} directly.`,
+      },
+      502,
+    );
   }
 
   return jsonResponse(

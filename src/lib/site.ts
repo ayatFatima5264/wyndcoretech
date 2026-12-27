@@ -17,10 +17,10 @@ export const SITE = {
 } as const;
 
 export const CONTACT = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
-  emailPlaceholder: "[ADD APPROVED PUBLIC COMPANY EMAIL]",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "contact@wyndcoretech.com",
+  emailPlaceholder: "contact@wyndcoretech.com",
   emailPendingNote:
-    "The official public contact email is pending approval. Until it is published, please use the contact form on this page.",
+    "You can email contact@wyndcoretech.com or use the contact form on this page.",
 } as const;
 
 export type NavItem = {

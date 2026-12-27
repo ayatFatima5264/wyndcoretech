@@ -22,7 +22,7 @@ export default function TermsPage() {
       <h2>1. Agreement to these terms</h2>
       <p>
         These Terms &amp; Conditions (&quot;Terms&quot;) apply to your access to
-        and use of this website, operated by {SITE.legalName}
+        and use of this website, operated by {SITE.legalName}{" "}
         (&quot;Wyndcore&quot;, &quot;we&quot;, &quot;us&quot; or
         &quot;our&quot;). By using this website, you agree to these Terms. If you
         do not agree, please do not use the website.
