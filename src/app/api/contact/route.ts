@@ -1,6 +1,8 @@
+import nodemailer from "nodemailer";
 import { CONTACT, SERVICE_OPTIONS } from "@/lib/site";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const phonePattern = /^[+\d\s().-]{7,40}$/;
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
@@ -18,7 +20,10 @@ type ContactPayload = {
 };
 
 type FieldErrors = Partial<
-  Record<"name" | "email" | "service" | "message" | "consent", string>
+  Record<
+    "name" | "email" | "company" | "phone" | "service" | "message" | "consent",
+    string
+  >
 >;
 
 function jsonResponse(
@@ -63,54 +68,88 @@ function asString(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-function hasResendConfig() {
+function stripHeaderValue(value: string) {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function hasSmtpConfig() {
   return Boolean(
-    process.env.RESEND_API_KEY?.trim() &&
-      process.env.CONTACT_TO_EMAIL?.trim() &&
-      process.env.CONTACT_FROM_EMAIL?.trim(),
+    process.env.SMTP_HOST?.trim() &&
+      process.env.SMTP_PORT?.trim() &&
+      process.env.SMTP_USER?.trim() &&
+      process.env.SMTP_PASS &&
+      process.env.CONTACT_EMAIL?.trim(),
   );
 }
 
-async function sendWithResend(payload: ContactPayload): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.CONTACT_TO_EMAIL?.trim();
-  const from = process.env.CONTACT_FROM_EMAIL?.trim();
+function getSmtpConfig() {
+  const host = process.env.SMTP_HOST?.trim();
+  const portRaw = process.env.SMTP_PORT?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const to = process.env.CONTACT_EMAIL?.trim();
+  const secureRaw = process.env.SMTP_SECURE?.trim().toLowerCase();
 
-  if (!apiKey || !to || !from) {
-    throw new Error("Email delivery is not configured.");
+  if (!host || !portRaw || !user || !pass || !to) {
+    throw new Error("SMTP is not configured.");
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
+  const port = Number(portRaw);
+  if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+    throw new Error("SMTP is not configured.");
+  }
+
+  const secure = secureRaw
+    ? secureRaw === "true" || secureRaw === "1"
+    : port === 465;
+
+  return { host, port, secure, user, pass, to };
+}
+
+async function sendContactEmail(payload: ContactPayload): Promise<void> {
+  const config = getSmtpConfig();
+
+  const transporter = nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+    auth: {
+      user: config.user,
+      pass: config.pass,
     },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: payload.email,
-      subject: `Website enquiry: ${payload.service}`,
-      text: [
-        "New enquiry from the Wyndcore Technologies website.",
-        "",
-        `Name: ${payload.name}`,
-        `Email: ${payload.email}`,
-        payload.company ? `Company: ${payload.company}` : null,
-        payload.phone ? `Phone: ${payload.phone}` : null,
-        `Topic: ${payload.service}`,
-        "",
-        "Message:",
-        payload.message,
-      ]
-        .filter((line) => line !== null)
-        .join("\n"),
-    }),
   });
 
-  if (!response.ok) {
-    throw new Error(`Resend responded with status ${response.status}`);
-  }
+  const safeName = stripHeaderValue(payload.name);
+  const safeEmail = stripHeaderValue(payload.email);
+  const safeService = stripHeaderValue(payload.service);
+  const safeCompany = stripHeaderValue(payload.company);
+  const safePhone = stripHeaderValue(payload.phone);
+
+  const text = [
+    "New enquiry from the Wyndcore Technologies website.",
+    "",
+    `Name: ${safeName}`,
+    `Email: ${safeEmail}`,
+    safeCompany ? `Company: ${safeCompany}` : null,
+    safePhone ? `Phone: ${safePhone}` : null,
+    `Topic: ${safeService}`,
+    "",
+    "Message:",
+    payload.message,
+  ]
+    .filter((line): line is string => line !== null)
+    .join("\n");
+
+  await transporter.sendMail({
+    from: `"Wyndcore Website" <${config.user}>`,
+    to: config.to,
+    replyTo: safeEmail,
+    subject: `Website enquiry: ${safeService}`,
+    text,
+  });
 }
 
 export async function POST(request: Request) {
@@ -145,7 +184,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (typeof body !== "object" || body === null) {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
     return jsonResponse(
       { ok: false, message: "The request could not be read." },
       400,
@@ -177,6 +216,12 @@ export async function POST(request: Request) {
   if (!emailPattern.test(payload.email)) {
     errors.email = "Please enter a valid email address.";
   }
+  if (payload.company && payload.company.length > 160) {
+    errors.company = "Please shorten the company name.";
+  }
+  if (payload.phone && !phonePattern.test(payload.phone)) {
+    errors.phone = "Please enter a valid phone number.";
+  }
   if (
     !payload.service ||
     !SERVICE_OPTIONS.includes(
@@ -187,23 +232,31 @@ export async function POST(request: Request) {
   }
   if (payload.message.length < 10) {
     errors.message = "Please add a little more detail to your message.";
+  } else if (payload.message.length > 5000) {
+    errors.message = "Please shorten your message.";
   }
   if (!payload.consent) {
     errors.consent = "Please confirm you agree to the privacy policy.";
   }
 
   if (Object.keys(errors).length > 0) {
+    const onlyOptionalFieldErrors = Object.keys(errors).every(
+      (key) => key === "company" || key === "phone",
+    );
     return jsonResponse(
       {
         ok: false,
-        message: "Please check the highlighted fields and try again.",
+        message: onlyOptionalFieldErrors
+          ? "Please check the company or phone number you entered and try again."
+          : "Please check the highlighted fields and try again.",
         errors,
       },
       422,
     );
   }
 
-  if (!hasResendConfig()) {
+  if (!hasSmtpConfig()) {
+    console.error("Contact form SMTP configuration is incomplete.");
     return jsonResponse(
       {
         ok: false,
@@ -215,11 +268,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendWithResend(payload);
+    await sendContactEmail(payload);
   } catch (error) {
     console.error(
       "Contact email delivery failed:",
-      error instanceof Error ? error.message : "unknown error",
+      error && typeof error === "object" && "code" in error
+        ? String(error.code)
+        : error instanceof Error
+          ? error.name
+          : "unknown error",
     );
     return jsonResponse(
       {
